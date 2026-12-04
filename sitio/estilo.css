@@ -1256,9 +1256,9 @@ body { background: #14120e; }
   display: flex;
   align-items: flex-end;
   color: #f6f1e7;
-  background: linear-gradient(to bottom, transparent 30%, rgb(14 12 9 / 0.72) 75%, rgb(14 12 9 / 0.85) 100%);
+  background: linear-gradient(to bottom, transparent 25%, rgb(14 12 9 / 0.55) 50%, rgb(14 12 9 / 0.72) 70%, rgb(14 12 9 / 0.5) 88%, transparent 100%);
 }
-.portada-con-foto .portada { padding-block: 48px 56px; }
+.portada-con-foto .portada { padding-block: 48px 120px; }
 .portada-con-foto h1,
 .portada-con-foto .portada-oficio { color: #f6f1e7; }
 .portada-con-foto .portada-usuario { color: rgb(246 241 231 / 0.78); }

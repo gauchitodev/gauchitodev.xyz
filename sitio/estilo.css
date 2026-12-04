@@ -699,7 +699,8 @@ figcaption {
   letter-spacing: -0.01em;
 }
 
-.proyecto-texto > * + * {
+.proyecto-texto > * + *,
+.proyecto-cuerpo > * + * {
   margin-top: 12px;
 }
 
@@ -766,18 +767,25 @@ figcaption {
 }
 
 @media (min-width: 960px) {
-  /* Las tres láminas comparten fila (subgrid): quedan del mismo alto aunque una tenga más texto. */
+  /* Las tres tarjetas comparten filas (subgrid): láminas del mismo alto, y títulos, datos y enlaces a la misma
+     altura aunque un texto sea más largo que otro. */
   .proyectos-chicos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto auto;
-    gap: 24px 40px;
+    grid-template-rows: repeat(4, auto);
+    gap: 0 40px;
   }
   .proyecto-chico {
     display: grid;
-    grid-row: span 2;
+    grid-row: span 4;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
-    gap: 24px;
+    gap: 0;
+  }
+  .proyecto-chico .proyecto-texto {
+    display: contents;
+  }
+  .proyecto-chico .proyecto-cuerpo {
+    margin-top: 24px;
   }
   .proyecto-chico .lamina-marco {
     display: flex;

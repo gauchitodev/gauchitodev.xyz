@@ -1295,3 +1295,15 @@ body { background: #14120e; }
 .seccion .boton-principal * { color: #1c1a16; text-shadow: none; }
 main { padding-bottom: 30vh; }
 .pie { border-top: 0; background: none; }
+
+/* La marca de arriba: el monograma S/C de SurCoTech. En tema claro, cuadrado verde oscuro; en oscuro, crema. */
+.marca-sc { width: 28px; height: 28px; stroke: none; --sc-fondo: #18241c; --sc-s: #f6f1e7; --sc-c: #7cc576; }
+.marca-sc .sc-fondo { fill: var(--sc-fondo); }
+.marca-sc text { font-family: var(--fuente); font-size: 48px; font-weight: 700; }
+.marca-sc .sc-s { fill: var(--sc-s); }
+.marca-sc .sc-c { fill: var(--sc-c); }
+.marca-sc .sc-barra { fill: none; stroke: #e2a72e; stroke-width: 4.5; stroke-linecap: round; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .marca-sc { --sc-fondo: #f6f1e7; --sc-s: #18241c; --sc-c: #3d7a3a; }
+}
+:root[data-tema="oscuro"] .marca-sc { --sc-fondo: #f6f1e7; --sc-s: #18241c; --sc-c: #3d7a3a; }

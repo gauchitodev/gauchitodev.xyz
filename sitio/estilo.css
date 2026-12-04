@@ -1269,7 +1269,7 @@ body { background: #14120e; }
 /* Sin paneles: el texto va directo sobre la foto, claro, como en la portada; las láminas (capturas y dibujos)
    siguen siendo tarjetas. El velo oscuro crece al dejar la portada para que el texto se lea. */
 .seccion { border-top: 0; }
-.fondo-fijo::after { background: rgb(14 12 9 / 0.62); }
+.fondo-fijo::after { background: rgb(14 12 9 / 0.5); }
 @supports (animation-timeline: scroll()) {
   .fondo-fijo::after {
     animation: velo linear both;
@@ -1279,7 +1279,7 @@ body { background: #14120e; }
 }
 @keyframes velo {
   from { background: rgb(14 12 9 / 0.12); }
-  to { background: rgb(14 12 9 / 0.62); }
+  to { background: rgb(14 12 9 / 0.5); }
 }
 .seccion :is(h2, h3, p, li, a, span):not(figure *, .boton, .boton *),
 .pie :is(p, a) {

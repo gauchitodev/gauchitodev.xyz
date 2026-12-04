@@ -53,6 +53,8 @@ for (const equipo of equipos) {
     const pagina = await contexto.newPage();
     const errores = [];
     pagina.on("console", (m) => {
+      // En una ruta que no existe, el 404 del propio documento es lo esperado.
+      if (ruta !== "/" && m.text().includes("status of 404") && m.location().url.endsWith(ruta)) return;
       if (m.type() === "error" || m.type() === "warning") errores.push(`${m.type()}: ${m.text()}`);
     });
     pagina.on("pageerror", (e) => errores.push(`pageerror: ${e.message}`));

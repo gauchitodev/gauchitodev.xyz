@@ -1,15 +1,12 @@
-// La imagen para compartir (og:image, 1200×630): nombre, oficio y el mismo mapa de la portada, en tema oscuro.
+// La imagen para compartir (og:image, 1200×630): nombre, oficio y los proyectos, en tema oscuro.
 // Se arma como página con estilo.css y las fuentes del sitio, y la fotografía Chromium.
 //
 //   node herramientas/og.mjs
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { dibujarMapa, numerosDelMonitor } from "./mapa.mjs";
 import { servir } from "./servir.mjs";
 
 const SALIDA = fileURLToPath(new URL("../sitio/og.png", import.meta.url));
-const m = dibujarMapa(undefined, { id: "og" });
-const n = numerosDelMonitor(m);
 
 const html = `<!doctype html>
 <html lang="es-UY" data-tema="oscuro">
@@ -24,15 +21,7 @@ const html = `<!doctype html>
     <p class="og-dominio">gauchitodev.xyz</p>
     <h1>Franco Feijó</h1>
     <p class="og-oficio">Operario de maquinaria agrícola en Uruguay</p>
-    <p class="og-proyectos">MenchoBot · ClaudIA · Velocidad Libre</p>
-  </div>
-  <div class="monitor-caja og-monitor">
-    <div class="monitor-barra"><span>Fertilizante · dosis variable</span><span class="monitor-dato">${n.pasada}</span></div>
-    ${m.svg}
-    <div class="monitor-barra">
-      <ul class="leyenda"><li><span class="muestra muestra-baja"></span>190</li><li><span class="muestra muestra-media"></span>230</li><li><span class="muestra muestra-alta"></span>270 kg/ha</li></ul>
-      <span class="monitor-dato">${n.hectareas}</span>
-    </div>
+    <p class="og-proyectos">MenchoBot · ClaudIA · Velocidad Libre · Arch-Magic</p>
   </div>
 </main>
 </body>
@@ -40,9 +29,9 @@ const html = `<!doctype html>
 
 const css = `
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-.og { display: grid; grid-template-columns: 1fr 560px; align-items: center; gap: 56px; height: 630px; padding: 0 64px 0 80px; }
+.og { display: grid; align-content: center; height: 630px; padding: 0 96px; }
 .og-dominio { font-family: var(--mono); font-size: 22px; line-height: 28px; color: var(--texto-3); }
-.og h1 { margin-top: 20px; font-size: 84px; line-height: 1; letter-spacing: -0.03em; }
+.og h1 { margin-top: 20px; font-size: 104px; line-height: 1; letter-spacing: -0.03em; }
 .og-oficio { margin-top: 24px; font-size: 32px; line-height: 1.3; color: var(--texto); }
 .og-proyectos { margin-top: 40px; font-family: var(--mono); font-size: 18px; line-height: 26px; color: var(--texto-2); }
 .og-monitor .monitor-barra { font-size: 13px; }

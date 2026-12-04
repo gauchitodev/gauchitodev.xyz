@@ -1,2 +1,3 @@
 # Dependencias de las herramientas (playwright-core, axe-core): se instalan con npm install en herramientas/
 herramientas/node_modules/
+fotos-orig/

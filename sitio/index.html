@@ -51,7 +51,12 @@
 
 <main id="contenido">
 
-<section class="portada envase" aria-labelledby="titulo">
+<section class="portada-con-foto" aria-labelledby="titulo">
+  <picture class="portada-fondo">
+    <source type="image/avif" srcset="/img/atardecer-720.avif 720w, /img/atardecer-1440.avif 1440w" sizes="100vw">
+    <img src="/img/atardecer-1440.webp" srcset="/img/atardecer-720.webp 720w, /img/atardecer-1440.webp 1440w" sizes="100vw" width="1440" height="1920" alt="" fetchpriority="high" decoding="async">
+  </picture>
+<div class="portada envase">
   <div class="portada-texto">
     <p class="portada-usuario">gauchitodev</p>
     <h1 id="titulo">Franco Feijó</h1>
@@ -63,6 +68,7 @@
     </div>
   </div>
 
+</div>
 </section>
 
 <section class="seccion" id="proyectos" aria-labelledby="proyectos-titulo">

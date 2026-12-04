@@ -1,0 +1,28 @@
+# Cabeceras de Cloudflare Pages: https://developers.cloudflare.com/pages/configuration/headers/
+# Si una cabecera aparece en dos reglas que coinciden, Pages junta los valores con una coma: por eso cada una va una sola vez.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Las fuentes no cambian nunca con el mismo nombre: si se actualizan, se les cambia el nombre.
+/fuentes/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/og.png
+  Cache-Control: public, max-age=86400
+
+# La dirección de prueba de Pages (*.pages.dev) no tiene que aparecer en los buscadores.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

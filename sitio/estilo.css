@@ -1266,51 +1266,32 @@ body { background: #14120e; }
 .portada-con-foto .boton-principal { background: #f6f1e7; color: #1c1a16; border-color: #f6f1e7; }
 .portada-con-foto .boton:not(.boton-principal) { color: #f6f1e7; border-color: rgb(246 241 231 / 0.55); background: transparent; }
 
-/* Cada sección es un panel; entre panel y panel se ve la foto. */
-.seccion {
-  border-top: 0;
-  padding-block: 20px;
+/* Sin paneles: el texto va directo sobre la foto, claro, como en la portada; las láminas (capturas y dibujos)
+   siguen siendo tarjetas. El velo oscuro crece al dejar la portada para que el texto se lea. */
+.seccion { border-top: 0; }
+.fondo-fijo::after { background: rgb(14 12 9 / 0.62); }
+@supports (animation-timeline: scroll()) {
+  .fondo-fijo::after {
+    animation: velo linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90svh;
+  }
 }
-.seccion > .envase {
-  width: min(100% - 20px, 1160px);
-  padding: 36px 18px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--fondo) 97%, transparent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+@keyframes velo {
+  from { background: rgb(14 12 9 / 0.12); }
+  to { background: rgb(14 12 9 / 0.62); }
 }
-@media (min-width: 768px) {
-  .seccion { padding-block: 32px; }
-  .seccion > .envase { width: min(100% - 48px, 1160px); padding: 56px 48px; }
+.seccion :is(h2, h3, p, li, a, span):not(figure *, .boton, .boton *),
+.pie :is(p, a) {
+  color: #f6f1e7;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
 }
-main { padding-bottom: 40vh; }
-.pie {
-  border-top: 0;
-  background: color-mix(in srgb, var(--fondo) 97%, transparent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-/* En Proyectos, un panel por proyecto: entre uno y otro se ve la foto. */
-#proyectos > .envase {
-  background: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  padding: 0;
-}
-#proyectos .seccion-cabeza,
-#proyectos .proyecto {
-  padding: 28px 18px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--fondo) 97%, transparent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-#proyectos .seccion-cabeza { margin-bottom: 120px; }
-#proyectos .proyectos,
-#proyectos .proyectos-chicos { gap: 120px; }
-#proyectos .proyectos { margin-bottom: 120px; }
-@media (min-width: 768px) {
-  #proyectos .seccion-cabeza,
-  #proyectos .proyecto { padding: 48px; }
-}
+.seccion :is(.seccion-cabeza p, .proyecto-linea + p, .contacto p):not(figure *) { color: rgb(246 241 231 / 0.9); }
+.seccion .proyecto-meta,
+.seccion figcaption,
+.pie p { color: rgb(246 241 231 / 0.75); text-shadow: 0 1px 10px rgb(0 0 0 / 0.5); }
+.seccion a:not(figure *, .boton) { text-decoration-color: rgb(246 241 231 / 0.55); }
+.seccion .boton-principal { background: #f6f1e7; color: #1c1a16; border-color: #f6f1e7; text-shadow: none; }
+.seccion .boton-principal * { color: #1c1a16; text-shadow: none; }
+main { padding-bottom: 30vh; }
+.pie { border-top: 0; background: none; }

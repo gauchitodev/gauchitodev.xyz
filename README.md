@@ -1,5 +1,7 @@
 # gauchitodev.xyz
 
+> Publicado en GitHub Pages (.github/workflows/pages.yml publica la carpeta `sitio` en cada push a main). Como Pages no lee `_headers`, la CSP va también en un `<meta>` de cada página.
+
 Página personal de Franco Feijó. Sitio estático puro: HTML, CSS y un poco de JS para el tema claro y oscuro. Sin frameworks, sin paso de armado, sin formularios ni backend, sin cookies ni analítica.
 
 ## Qué hay

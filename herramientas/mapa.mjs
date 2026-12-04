@@ -151,22 +151,28 @@ export function dibujarMapa(M = MAPA, { id = "m" } = {}) {
   const desde = r1(yIni - yFin);
   const rot = `rotate(${-M.INCLINACION})`;
 
+  // Las zonas de dosis se pintan dos veces, una recortada a la cabecera y otra a las pasadas hechas del medio. Con un
+  // solo clipPath de dos hijos, Chrome los junta en un camino y la regla evenodd borraba la cabecera donde se
+  // superponía con las pasadas. El agujero de la cabecera va en sentido contrario: anda con nonzero y con evenodd.
+  const dosis = `<path class="mapa-dosis-media" d="${poligono(M.LOTE)}"/>
+<path class="mapa-dosis-baja" d="${zonas.baja}${zonas.baja2}"/>
+<path class="mapa-dosis-alta" d="${zonas.alta}${zonas.alta2}"/>`;
+
   const svg = `<svg class="mapa" viewBox="0 0 ${M.ANCHO} ${M.ALTO}" aria-hidden="true" focusable="false">
 <defs>
 <clipPath id="${id}-lote"><path d="${poligono(M.LOTE)}"/></clipPath>
 <clipPath id="${id}-medio"><path d="${poligono(medio)}"/></clipPath>
-<clipPath id="${id}-aplicado"><path clip-rule="evenodd" d="${poligono(M.LOTE)}${poligono(medio)}"/><rect transform="${rot}" x="${r1(umin - 60)}" y="${-LARGO}" width="${r1((actual + 1) * w + 60)}" height="${2 * LARGO}"/></clipPath>
+<clipPath id="${id}-cabecera"><path clip-rule="evenodd" d="${poligono(M.LOTE)}${poligono([...medio].reverse())}"/></clipPath>
+<clipPath id="${id}-hecho"><rect transform="${rot}" x="${r1(umin - 60)}" y="${-LARGO}" width="${r1((actual + 1) * w + 60)}" height="${2 * LARGO}"/></clipPath>
 </defs>
 <path class="mapa-lote" d="${poligono(M.LOTE)}"/>
-<g clip-path="url(#${id}-lote)">
-<g clip-path="url(#${id}-aplicado)">
-<path class="mapa-dosis-media" d="${poligono(M.LOTE)}"/>
-<path class="mapa-dosis-baja" d="${zonas.baja}${zonas.baja2}"/>
-<path class="mapa-dosis-alta" d="${zonas.alta}${zonas.alta2}"/>
-<path class="mapa-separador" d="${poligono(vuelta1)}${poligono(medio)}"/>
-</g>
+<g clip-path="url(#${id}-cabecera)">
+${dosis}
 </g>
 <g clip-path="url(#${id}-medio)">
+<g clip-path="url(#${id}-hecho)">
+${dosis}
+</g>
 <g transform="${rot}">
 <path class="mapa-separador" d="${separadores}"/>
 <path class="mapa-guia" d="${guias}"/>
@@ -176,6 +182,7 @@ export function dibujarMapa(M = MAPA, { id = "m" } = {}) {
 </g>
 </g>
 </g>
+<path class="mapa-separador" d="${poligono(vuelta1)}${poligono(medio)}"/>
 <g transform="${rot}">
 <g class="mapa-avance mapa-maquina">
 <rect class="mapa-cuerpo" x="${r1(uc - 5)}" y="${r1(yFin - 19)}" width="10" height="16" rx="2.5"/>
